@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Verification - Nextel Africa</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Parkinsans:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .pay-body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: var(--spacing-md) 0;
+    }
+    .payment-details-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+      margin: var(--spacing-sm) 0;
+      text-align: left;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-xs);
+      font-size: 1.05rem;
+    }
+    .detail-label {
+      color: var(--text-muted);
+    }
+    .detail-value {
+      font-weight: 600;
+      color: var(--accent-cream);
+    }
+    .instructions-list {
+      text-align: left;
+      margin: var(--spacing-sm) 0;
+      padding-left: var(--spacing-sm);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .instructions-list li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="pay-body">
+
+  <div class="container text-center">
+    <div style="margin-bottom: var(--spacing-md);">
+      <a href="index.html" style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-display);">Nextel Connect</a>
+    </div>
+
+    <!-- Payment Glass Card -->
+    <div class="glass-card" style="max-width: 500px; margin: 0 auto;">
+      <h2 style="margin-bottom: var(--spacing-xs); color: var(--accent-green);">Manual Bank Transfer</h2>
+      <p style="color: var(--text-muted); margin-bottom: var(--spacing-sm);">Complete your registration access fee payment using the account details below.</p>
+      <p id="welcome-message"
+   style="margin-bottom:1.5rem;
+          color:var(--accent-cream);
+          line-height:1.7;
+          font-weight:500;">
+    Loading your registration details...
+</p>
+      
+      <!-- Bank details card wrapper -->
+      <div class="payment-details-box">
+        <div class="detail-row">
+          <span class="detail-label">Bank Name:</span>
+          <span class="detail-value">OPay / Wema Bank</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Account Number:</span>
+          <span class="detail-value">**********</span> <!-- Replace with actual account -->
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Account Name:</span>
+          <span class="detail-value">********</span> <!-- Replace with actual name -->
+        </div>
+        <div class="detail-row" style="border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 8px; margin-top: 8px;">
+          <span class="detail-label">Amount to Pay:</span>
+          <span id="payment-amount" class="detail-value" style="font-size: 1.25rem; color: #fff;">₦10,500</span>
+        </div>
+      </div>
+
+      <ul class="instructions-list">
+        <li>1.Transfer exactly <strong id="instruction-amount">₦10,500</strong> to the account details above.</li>
+        <li>2. Take a clear, full screenshot of your successful transaction receipt.</li>
+        <li>3. Click the button below to chat with our verified verification agent on Telegram.</li>
+        <li>4. Send the receipt and your registered email address to activate your account.</li>
+      </ul>
+
+      <!-- Redirects to Telegram Link -->
+      <!-- Replace 'your_telegram_username' with your actual username/support handle -->
+     <a href="https://t.me/IBK1122" id="verify-btn" class="btn btn-primary">
+    I Have Made Payment (Verify)
+</a>
+
+      <div style="margin-top: var(--spacing-sm);">
+        <a href="register.html" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: underline;">Go back to registration</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+const plan = params.get("plan");
+
+const welcome = document.getElementById("welcome-message");
+const paymentAmount = document.getElementById("payment-amount");
+const instructionAmount = document.getElementById("instruction-amount");
+
+// Display correct plan and amount
+if (plan === "royal") {
+
+    paymentAmount.textContent = "₦17,500";
+    instructionAmount.textContent = "₦17,500";
+
+    welcome.innerHTML = `
+        Hello <strong>${name}</strong> 👋<br>
+        You're registering for the <strong>Royal eSIM</strong>.<br>
+        Complete the payment below to activate your account.
+    `;
+
+} else {
+
+    paymentAmount.textContent = "₦10,500";
+    instructionAmount.textContent = "₦10,500";
+
+    welcome.innerHTML = `
+        Hello <strong>${name}</strong> 👋<br>
+        You're registering for the <strong>Diamond eSIM</strong>.<br>
+        Complete the payment below to activate your account.
+    `;
+
+}
+</script>
+
+</body>
+</html>

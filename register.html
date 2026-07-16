@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Nextel Connect</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Parkinsans:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    /* Inline helper styles specifically for the registration card layout */
+    .register-body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: var(--spacing-md) 0;
+    }
+    .form-group {
+      margin-bottom: var(--spacing-sm);
+      text-align: left;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-control:focus {
+      border-color: var(--accent-cream);
+    }
+    .select-plan {
+      background-color: var(--bg-secondary);
+    }
+  </style>
+</head>
+<body class="register-body">
+
+  <div class="container text-center">
+    <div style="margin-bottom: var(--spacing-md);">
+      <a href="index.html" style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-display);">Nextel Connect</a>
+    </div>
+
+    <!-- Registration Glass Card -->
+    <div class="glass-card" style="max-width: 480px; margin: 0 auto;">
+      <h2 style="margin-bottom: var(--spacing-xs);">Create Your Account</h2>
+      <p style="color: var(--text-muted); margin-bottom: var(--spacing-md); font-size: 0.95rem;">Enter your details below to register and select your Nextel package.</p>
+      
+      <!-- Redirects to pay.html on submit -->
+      <form action="pay.html" method="GET">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" class="form-control" placeholder="John Doe" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="name@domain.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number (WhatsApp Preferred)</label>
+          <input type="tel" id="phone" name="phone" class="form-control" placeholder="+234..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="telegram"> Username</label>
+          <input type="text" id="username" name="username" class="form-control" placeholder="@username" required>
+        </div>
+
+        <div class="form-group">
+          <label for="plan">Select Nextel Plan</label>
+          <select id="plan" name="plan" class="form-control select-plan" required>
+            <option value="diamond">Diamond eSim - ₦10,500 Access Fee</option>
+             <option value="royal">Royal eSim - ₦17,500 Access Fee</option>
+          </select>
+          
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-sm);">Proceed to Payment</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

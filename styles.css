@@ -1,0 +1,137 @@
+/* 
+  =========================================
+  CSS DESIGN SYSTEM & STYLESHEET
+  =========================================
+  Hello! This is your custom stylesheet.
+  As your Senior Dev, I have set up the variables and layout foundations.
+  Your task will be to write classes for your specific components here.
+*/
+
+/* 1. DESIGN TOKENS (CSS VARIABLES) */
+:root {
+  /* Color Palette */
+  --bg-primary: #051D21;     /* Deep forest teal */
+  --bg-secondary: #0B3132;   /* Medium accent teal */
+  --bg-card: rgba(11, 47, 54, 0.68); /* Faded glassmorphism card */
+  
+  --text-primary: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.75);
+  
+  --accent-cream: #F1EAD6;   /* Main cream accent */
+  --accent-green: #EEF5CC;   /* Pale lime green accent */
+  --accent-red: #E63946;     /* Urgent pill color (e.g., "Active" status) */
+  --success-color: #6CFFB0;  /* Review star green */
+
+  /* Typography */
+  --font-main: 'Poppins', sans-serif;
+  --font-display: 'Parkinsans', sans-serif; /* For headers & titles */
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  
+  /* Borders & Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  --border-light: 1px solid rgba(255, 255, 255, 0.1);
+  --border-accent: 1.5px solid var(--bg-secondary);
+}
+
+/* 2. RESET & BASE ELEMENTS */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* Base size. Scales with media queries. */
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Typography Headings */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+/* 3. COMMON UTILITY CLASSES */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+}
+
+.text-center { text-align: center; }
+.text-accent { color: var(--accent-cream); }
+.text-green { color: var(--accent-green); }
+
+/* Glassmorphism Card Utility */
+.glass-card {
+  background: var(--bg-card);
+  border: var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 4. BUTTON TEMPLATES */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: var(--font-main);
+}
+
+.btn-primary {
+  background-color: var(--accent-cream);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(241, 234, 214, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--text-primary);
+}
+
+
